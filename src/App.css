@@ -1,0 +1,424 @@
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 200px;
+  flex-shrink: 0;
+  padding: 16px;
+  border-right: 1px solid var(--color-border);
+  background: var(--color-sidebar-bg);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+}
+
+/* 主選單撐滿中間空間，把個人資料推到最下方 */
+.sidebar nav {
+  flex: 1;
+}
+
+.sidebar-bottom {
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.logo {
+  font-size: 1.1em;
+  margin: 0 0 16px;
+  color: var(--color-primary);
+}
+
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 4px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sidebar button:hover {
+  background: var(--color-hover);
+}
+
+/* 選取中：加深底色 + 左側紫色線條，字維持黑色 */
+.sidebar button.active {
+  background: var(--color-selected);
+  box-shadow: inset 3px 0 0 var(--color-primary);
+  font-weight: bold;
+}
+
+.content {
+  flex: 1;
+  padding: 16px 24px;
+}
+
+.content h2 {
+  color: var(--color-primary-dark);
+}
+
+/* 右側廣告欄：固定在畫面上，不跟著內容捲動 */
+.ad-bar {
+  width: 240px;
+  flex-shrink: 0;
+  padding: 16px;
+  box-sizing: content-box;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  overflow-y: auto;
+}
+
+.ad-label {
+  font-size: 0.8em;
+  color: #777;
+  margin-bottom: 4px;
+}
+
+.ad-bar img {
+  display: block;
+  width: 100%;
+  margin-bottom: 12px;
+  border-radius: 10px;
+}
+
+/* ===== 各功能頁共用樣式 ===== */
+.page {
+  max-width: 720px;
+}
+
+.page textarea,
+.page input {
+  box-sizing: border-box;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+.page textarea {
+  display: block;
+  width: 100%;
+  resize: vertical;
+}
+
+.page > input {
+  display: block;
+  width: 100%;
+}
+
+.primary-btn {
+  margin: 8px 0;
+  padding: 8px 16px;
+  font: inherit;
+  color: #fff;
+  background: var(--color-primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.primary-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.text-btn {
+  font: inherit;
+  color: var(--color-primary-dark);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.card {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.card h3 {
+  margin-top: 0;
+}
+
+.inline-form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.hint {
+  color: #555;
+  font-size: 0.9em;
+}
+
+.question-list {
+  padding-left: 20px;
+}
+
+.tracker-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  background: #fff;
+}
+
+/* ===== 確認對話框 ===== */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(40, 20, 80, 0.35);
+}
+
+.dialog {
+  width: 320px;
+  padding: 20px 24px 16px;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.dialog p {
+  margin-top: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.danger-btn {
+  padding: 6px 16px;
+  font: inherit;
+  color: #fff;
+  background: #d93a3a;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== 尋找公司 ===== */
+.search-bar input {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-bar select,
+.tracker-table select {
+  padding: 8px;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* 頁內切換（全部公司／為你推薦） */
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tabs button {
+  padding: 8px 16px;
+  font: inherit;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+}
+
+.tabs button.active {
+  font-weight: bold;
+  border-bottom-color: var(--color-primary);
+}
+
+.match-count {
+  color: var(--color-primary-dark);
+}
+
+/* 推薦卡片：不符合的技能用白底 */
+.tag.tag-plain {
+  background: #fff;
+}
+
+.recommend-footer {
+  margin: 8px 0 0;
+}
+
+.company-name {
+  margin: 0;
+}
+
+.company-jobs {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.company-jobs li {
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.company-job-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.pagination {
+  justify-content: center;
+  margin: 16px 0;
+}
+
+.page .page-input {
+  width: 3.5em;
+  padding: 4px;
+  text-align: center;
+}
+
+.text-btn:disabled {
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ===== 個人資料 ===== */
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-name {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* 每區標題列：左邊標題、右邊「編輯」 */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.section-header h3 {
+  margin: 0;
+}
+
+.section-actions {
+  margin-top: 8px;
+}
+
+.avatar {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8em;
+  color: #fff;
+  background: var(--color-primary);
+}
+
+.field {
+  display: block;
+  margin-top: 8px;
+}
+
+.field input {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.list-row {
+  margin-bottom: 8px;
+}
+
+.list-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.pre-line {
+  white-space: pre-line;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 10px;
+  margin: 0 6px 6px 0;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-selected);
+  font-size: 0.9em;
+}
+
+/* 專長建議清單 */
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.suggestion {
+  padding: 2px 10px;
+  font: inherit;
+  font-size: 0.9em;
+  border: 1px dashed var(--color-primary);
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.suggestion:hover {
+  background: var(--color-hover);
+}
+
+.tag-remove {
+  margin-left: 4px;
+  padding: 0;
+  font: inherit;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.tracker-table th,
+.tracker-table td {
+  padding: 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}

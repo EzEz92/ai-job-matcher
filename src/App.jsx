@@ -1,0 +1,178 @@
+import { useEffect, useState } from 'react'
+import './App.css'
+import JobAnalysis from './pages/JobAnalysis'
+import SkillMatch from './pages/SkillMatch'
+import JobTracker from './pages/JobTracker'
+import InterviewQuestions from './pages/InterviewQuestions'
+import Profile from './pages/Profile'
+import CompanySearch from './pages/CompanySearch'
+import { STATUSES, EMPTY_PROFILE } from './data/mockData'
+import { SKILLS } from './data/skills'
+import { useSessionState } from './hooks/useSessionState'
+
+const MENU = [
+  { id: 'analysis', label: 'AI 職缺分析' },
+  { id: 'match', label: '技能媒合分析' },
+  { id: 'tracker', label: '求職進度管理' },
+  { id: 'interview', label: 'AI 面試題目' },
+  { id: 'companies', label: '尋找公司' },
+]
+
+// 固定在選單最下方的項目
+const PROFILE = { id: 'profile', label: '個人資料' }
+
+// 右側模擬廣告（虛構品牌）
+const ADS = [
+  { src: '/ads/ad-course.svg', alt: '碼農學院 前端工程師養成班' },
+  { src: '/ads/ad-resume.svg', alt: '履歷加油站 履歷健診' },
+  { src: '/ads/ad-seminar.svg', alt: '職涯新視野 轉職線上講座' },
+]
+
+// 從瀏覽器的 localStorage 讀資料，讀不到就用預設值
+function load(key, fallback) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || fallback
+  } catch {
+    return fallback
+  }
+}
+
+// 目前的頁面記在網址的 # 後面（例如 #tracker），重新整理後會停在同一頁
+const PAGE_IDS = [...MENU, PROFILE].map((item) => item.id)
+
+function getPageFromHash() {
+  const id = window.location.hash.slice(1)
+  return PAGE_IDS.includes(id) ? id : MENU[0].id
+}
+
+function App() {
+  const [active, setActiveState] = useState(getPageFromHash)
+  const current = [...MENU, PROFILE].find((item) => item.id === active)
+
+  function setActive(id) {
+    window.location.hash = id
+  }
+
+  // 網址的 # 改變時（點選單、瀏覽器上一頁／下一頁）切換頁面
+  useEffect(() => {
+    const onHashChange = () => setActiveState(getPageFromHash())
+    window.addEventListener('hashchange', onHashChange)
+    return () => window.removeEventListener('hashchange', onHashChange)
+  }, [])
+
+  // 最後一次的職缺分析結果，給「技能媒合分析」使用
+  // 存在 sessionStorage，重新整理後還在，關掉分頁才清掉
+  const [analysis, setAnalysis] = useSessionState('analysis', null)
+
+  // 求職進度清單，存在瀏覽器的 localStorage
+  const [jobs, setJobs] = useState(() => load('trackerJobs', []))
+  useEffect(() => {
+    localStorage.setItem('trackerJobs', JSON.stringify(jobs))
+  }, [jobs])
+
+  // 個人資料，也存在 localStorage（和預設值合併，避免缺欄位）
+  // 不在專長清單裡的舊標籤會自動移除
+  const [profile, setProfile] = useState(() => {
+    const saved = { ...EMPTY_PROFILE, ...load('profile', {}) }
+    return { ...saved, skills: saved.skills.filter((s) => SKILLS.includes(s)) }
+  })
+  useEffect(() => {
+    try {
+      localStorage.setItem('profile', JSON.stringify(profile))
+    } catch {
+      alert('資料太大存不下來，可能是頭像圖片太大，請換一張小一點的圖片。')
+    }
+  }, [profile])
+
+  function addJob(company, title) {
+    setJobs([...jobs, { id: Date.now(), company, title, status: STATUSES[0] }])
+  }
+
+  function deleteJob(id) {
+    setJobs(jobs.filter((job) => job.id !== id))
+  }
+
+  function renderPage() {
+    switch (active) {
+      case 'analysis':
+        return (
+          <JobAnalysis
+            analysis={analysis}
+            onAnalyze={setAnalysis}
+            onAddJob={addJob}
+          />
+        )
+      case 'match':
+        return <SkillMatch analysis={analysis} skills={profile.skills} />
+      case 'tracker':
+        return (
+          <JobTracker
+            jobs={jobs}
+            onAddJob={addJob}
+            onDelete={deleteJob}
+          />
+        )
+      case 'interview':
+        return <InterviewQuestions />
+      case 'companies':
+        return (
+          <CompanySearch
+            trackerJobs={jobs}
+            onAddJob={addJob}
+            skills={profile.skills}
+            onGoProfile={() => setActive(PROFILE.id)}
+          />
+        )
+      case 'profile':
+        return <Profile profile={profile} onSave={setProfile} />
+      default:
+        return <p>此功能尚未製作。</p>
+    }
+  }
+
+  return (
+    <div className="app">
+      <aside className="sidebar">
+        <h1 className="logo">AI Job Matcher</h1>
+        <nav>
+          <ul>
+            {MENU.map((item) => (
+              <li key={item.id}>
+                <button
+                  className={item.id === active ? 'active' : ''}
+                  onClick={() => setActive(item.id)}
+                >
+                  {item.label}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="sidebar-bottom">
+          <button
+            className={active === PROFILE.id ? 'active' : ''}
+            onClick={() => setActive(PROFILE.id)}
+          >
+            {PROFILE.label}
+          </button>
+        </div>
+      </aside>
+
+      <main className="content">
+        <h2>{current.label}</h2>
+        {renderPage()}
+      </main>
+
+      {/* 右側模擬廣告欄（圖片放在 public/ads） */}
+      <aside className="ad-bar">
+        <div className="ad-label">廣告</div>
+        {ADS.map((ad) => (
+          <img key={ad.src} src={ad.src} alt={ad.alt} />
+        ))}
+      </aside>
+    </div>
+  )
+}
+
+export default App

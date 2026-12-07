@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200" font-family="Microsoft JhengHei, sans-serif">
+  <rect width="240" height="200" rx="10" fill="#fff4e0"/>
+  <!-- 履歷紙圖示 -->
+  <rect x="160" y="22" width="56" height="72" rx="4" fill="#fff" stroke="#f0a030" stroke-width="2"/>
+  <circle cx="176" cy="40" r="7" fill="#f0a030"/>
+  <rect x="188" y="35" width="20" height="4" fill="#f0c070"/>
+  <rect x="168" y="56" width="40" height="4" fill="#f0c070"/>
+  <rect x="168" y="66" width="40" height="4" fill="#f0c070"/>
+  <rect x="168" y="76" width="28" height="4" fill="#f0c070"/>
+  <text x="20" y="40" font-size="13" fill="#b06a00">履歷加油站</text>
+  <text x="20" y="80" font-size="22" font-weight="bold" fill="#5a3a00">履歷健診</text>
+  <text x="20" y="108" font-size="22" font-weight="bold" fill="#5a3a00">一次 $299</text>
+  <text x="20" y="140" font-size="13" fill="#5a3a00">專業顧問一對一修改</text>
+  <rect x="20" y="158" width="96" height="26" rx="13" fill="#f0a030"/>
+  <text x="68" y="176" font-size="13" fill="#fff" text-anchor="middle" font-weight="bold">立即預約</text>
+</svg>

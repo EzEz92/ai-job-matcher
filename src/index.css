@@ -1,0 +1,20 @@
+/* 主題色：取自 public/favicon.svg 的紫色 */
+:root {
+  --color-primary: #863bff;
+  --color-primary-dark: #7e14ff;
+  --color-primary-light: #ede6ff;
+  --color-text: #222;
+  --color-border: #d9c8ff;
+  --color-bg: #f6f2ff; /* 頁面背景：很淡的紫 */
+  --color-sidebar-bg: #ede6ff; /* 左側選單背景 */
+  --color-hover: #e2d5ff; /* 滑鼠移上去 */
+  --color-selected: #d3bfff; /* 選取中的項目 */
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Microsoft JhengHei", sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}

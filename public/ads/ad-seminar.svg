@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="200" viewBox="0 0 240 200" font-family="Microsoft JhengHei, sans-serif">
+  <rect width="240" height="200" rx="10" fill="#1f8a70"/>
+  <!-- 麥克風圖示 -->
+  <rect x="181" y="24" width="22" height="38" rx="11" fill="#ffffff" opacity="0.35"/>
+  <path d="M172 50 a20 20 0 0 0 40 0" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="4"/>
+  <rect x="190" y="70" width="4" height="14" fill="#ffffff" opacity="0.35"/>
+  <text x="20" y="40" font-size="13" fill="#c9f0e4">職涯新視野</text>
+  <text x="20" y="82" font-size="22" font-weight="bold" fill="#fff">轉職不迷路</text>
+  <text x="20" y="110" font-size="22" font-weight="bold" fill="#fff">線上講座</text>
+  <text x="20" y="140" font-size="13" fill="#fff">每週六晚上 8 點・免費報名</text>
+  <rect x="20" y="158" width="96" height="26" rx="13" fill="#fff"/>
+  <text x="68" y="176" font-size="13" fill="#1f8a70" text-anchor="middle" font-weight="bold">馬上報名</text>
+</svg>
