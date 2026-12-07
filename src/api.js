@@ -25,5 +25,6 @@ export const api = {
     request('POST', '/api/match-advice', { missing, requiredSkills }),
   getJobs: () => request('GET', '/api/jobs'),
   addJob: (company, title) => request('POST', '/api/jobs', { company, title }),
-  deleteJob: (id) => request('DELETE', `/api/jobs/${id}`),
+  applyJob: (company, title) => request('POST', '/api/jobs/apply', { company, title }),
+  deleteJob:(id) => request('DELETE', `/api/jobs/${id}`),
 }

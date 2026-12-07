@@ -6,6 +6,8 @@ import JobTracker from './pages/JobTracker'
 import InterviewQuestions from './pages/InterviewQuestions'
 import Profile from './pages/Profile'
 import CompanySearch from './pages/CompanySearch'
+import JobDetail from './pages/JobDetail'
+import CompanyDetail from './pages/CompanyDetail'
 import { EMPTY_PROFILE } from './data/mockData'
 import { api } from './api'
 import { SKILLS } from './data/skills'
@@ -39,24 +41,48 @@ function load(key, fallback) {
 }
 
 // 目前的頁面記在網址的 # 後面（例如 #tracker），重新整理後會停在同一頁
+// 詳情頁：#job/編號、#company/編號 屬於「尋找公司」
+//         #tracker/job/編號、#tracker/company/編號 屬於「求職進度管理」
 const PAGE_IDS = [...MENU, PROFILE].map((item) => item.id)
 
-function getPageFromHash() {
-  const id = window.location.hash.slice(1)
-  return PAGE_IDS.includes(id) ? id : MENU[0].id
+function getRoute() {
+  const hash = window.location.hash.slice(1)
+  const m = hash.match(/^(tracker\/)?(job|company)\/(\d+)$/)
+  if (m) {
+    return {
+      page: m[1] ? 'tracker' : 'companies',
+      detail: { type: m[2], id: Number(m[3]) },
+    }
+  }
+  return { page: PAGE_IDS.includes(hash) ? hash : MENU[0].id, detail: null }
 }
 
 function App() {
-  const [active, setActiveState] = useState(getPageFromHash)
+  const [route, setRoute] = useState(getRoute)
+  const active = route.page
   const current = [...MENU, PROFILE].find((item) => item.id === active)
 
+  // 換頁：改網址的 #，並標記這筆瀏覽紀錄是在網站裡點過來的
   function setActive(id) {
     window.location.hash = id
+    window.history.replaceState({ fromApp: true }, '')
+  }
+
+  // 詳情頁的「← 返回」：在網站裡點過來的就回上一頁，
+  // 直接開網址（沒有上一頁）就回到所屬的清單頁
+  function goBack() {
+    if (window.history.state?.fromApp) window.history.back()
+    else setActive(active)
+  }
+
+  // 打開詳情頁，留在目前所屬的頁面（尋找公司或求職進度管理）底下
+  function openDetail(type, id) {
+    setActive(`${active === 'tracker' ? 'tracker/' : ''}${type}/${id}`)
   }
 
   // 網址的 # 改變時（點選單、瀏覽器上一頁／下一頁）切換頁面
   useEffect(() => {
-    const onHashChange = () => setActiveState(getPageFromHash())
+    const onHashChange = () => setRoute(getRoute())
     window.addEventListener('hashchange', onHashChange)
     return () => window.removeEventListener('hashchange', onHashChange)
   }, [])
@@ -102,6 +128,22 @@ function App() {
     }
   }
 
+  // 應徵：後端會把這筆改成（或新增成）「已投遞」
+  async function applyJob(company, title) {
+    try {
+      const job = await api.applyJob(company, title)
+      setJobs((prev) =>
+        prev.some((j) => j.id === job.id)
+          ? prev.map((j) => (j.id === job.id ? job : j))
+          : [...prev, job],
+      )
+      return true
+    } catch (err) {
+      alert(err.message)
+      return false
+    }
+  }
+
   async function deleteJob(id) {
     try {
       await api.deleteJob(id)
@@ -109,6 +151,36 @@ function App() {
     } catch (err) {
       alert(err.message)
     }
+  }
+
+  // 求職進度裡同公司同職稱的那一筆
+  const findTrackerJob = (company, title) =>
+    jobs.find((j) => j.company === company && j.title === title)
+
+  // 目前要顯示的詳情頁（職缺或公司），沒有就是 null
+  let detailView = null
+  if (route.detail?.type === 'job') {
+    detailView = (
+      <JobDetail
+        jobId={route.detail.id}
+        findTrackerJob={findTrackerJob}
+        onApply={applyJob}
+        onAddJob={addJob}
+        onOpenCompany={(id) => openDetail('company', id)}
+        onBack={goBack}
+      />
+    )
+  } else if (route.detail?.type === 'company') {
+    detailView = (
+      <CompanyDetail
+        companyId={route.detail.id}
+        findTrackerJob={findTrackerJob}
+        onAddJob={addJob}
+        onApply={applyJob}
+        onOpenJob={(id) => openDetail('job', id)}
+        onBack={goBack}
+      />
+    )
   }
 
   function renderPage() {
@@ -130,6 +202,9 @@ function App() {
             error={jobsError}
             onAddJob={addJob}
             onDelete={deleteJob}
+            detailView={detailView}
+            onOpenJob={(id) => openDetail('job', id)}
+            onOpenCompany={(id) => openDetail('company', id)}
           />
         )
       case 'interview':
@@ -137,8 +212,12 @@ function App() {
       case 'companies':
         return (
           <CompanySearch
-            trackerJobs={jobs}
+            findTrackerJob={findTrackerJob}
             onAddJob={addJob}
+            onApply={applyJob}
+            detailView={detailView}
+            onOpenJob={(id) => openDetail('job', id)}
+            onOpenCompany={(id) => openDetail('company', id)}
             skills={profile.skills}
             onGoProfile={() => setActive(PROFILE.id)}
           />

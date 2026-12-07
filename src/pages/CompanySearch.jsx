@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import COMPANIES from '../data/companies.json'
 import { useSessionState } from '../hooks/useSessionState'
+import JobActions from '../components/JobActions'
+import { formatK } from '../data/jobLookup'
 
 const PAGE_SIZE = 20
 
@@ -21,8 +23,6 @@ function matchKeyword(company, keyword) {
     )
   )
 }
-
-const formatK = (n) => `${n / 1000}K`
 
 // 頁數輸入框：按 Enter 或點到別處時跳頁
 // 超出範圍會自動調整到第一頁或最後一頁，不是數字就還原
@@ -57,7 +57,15 @@ const ALL_JOBS = COMPANIES.flatMap((c) => c.jobs.map((job) => ({ ...job, company
 
 // 為你推薦：依專長標籤找出最符合的 20 個職缺
 // 排序：符合的專長個數多的在前；個數一樣時，薪資上限高的在前
-function Recommended({ skills, isAdded, onAddJob, onGoProfile }) {
+function Recommended({
+  skills,
+  findTrackerJob,
+  onAddJob,
+  onApply,
+  onOpenJob,
+  onOpenCompany,
+  onGoProfile,
+}) {
   if (skills.length === 0) {
     return (
       <p>
@@ -87,13 +95,20 @@ function Recommended({ skills, isAdded, onAddJob, onGoProfile }) {
       {jobs.map((job) => (
         <div key={job.id} className="card">
           <div className="company-job-row">
-            <h3 className="company-name">{job.title}</h3>
+            <h3 className="company-name">
+              <button className="job-link" onClick={() => onOpenJob(job.id)}>
+                {job.title}
+              </button>
+            </h3>
             <strong className="match-count">
               符合 {job.matched.length} / {job.skills.length}
             </strong>
           </div>
           <div className="hint">
-            {job.company.name}・{job.company.industry}・{job.company.location}・月薪{' '}
+            <button className="job-link" onClick={() => onOpenCompany(job.company.id)}>
+              {job.company.name}
+            </button>
+            ・{job.company.industry}・{job.company.location}・月薪{' '}
             {formatK(job.salaryMin)} ~ {formatK(job.salaryMax)}
           </div>
           <div className="company-job-row recommend-footer">
@@ -104,13 +119,13 @@ function Recommended({ skills, isAdded, onAddJob, onGoProfile }) {
                 </span>
               ))}
             </div>
-            {isAdded(job.company.name, job.title) ? (
-              <span className="hint">已加入</span>
-            ) : (
-              <button className="text-btn" onClick={() => onAddJob(job.company.name, job.title)}>
-                ＋ 加入求職進度
-              </button>
-            )}
+            <JobActions
+              companyName={job.company.name}
+              jobTitle={job.title}
+              trackerJob={findTrackerJob(job.company.name, job.title)}
+              onApply={onApply}
+              onAdd={() => onAddJob(job.company.name, job.title)}
+            />
           </div>
         </div>
       ))}
@@ -119,45 +134,52 @@ function Recommended({ skills, isAdded, onAddJob, onGoProfile }) {
 }
 
 // 尋找公司頁：上方切換「全部公司／為你推薦」
-function CompanySearch({ trackerJobs, onAddJob, skills, onGoProfile }) {
+// detailView 有值時（看職缺或公司詳情）改顯示詳情，清單先藏起來
+function CompanySearch({
+  findTrackerJob,
+  onAddJob,
+  onApply,
+  skills,
+  detailView,
+  onOpenJob,
+  onOpenCompany,
+  onGoProfile,
+}) {
   const [tab, setTab] = useSessionState('companySearch.tab', 'all')
-
-  // 求職進度裡已經有同公司同職稱，就算已加入
-  const isAdded = (company, title) =>
-    trackerJobs.some((j) => j.company === company && j.title === title)
+  const listProps = { findTrackerJob, onAddJob, onApply, onOpenJob, onOpenCompany }
 
   return (
     <div className="page">
-      <div className="tabs">
-        <button className={tab === 'all' ? 'active' : ''} onClick={() => setTab('all')}>
-          全部公司
-        </button>
-        <button
-          className={tab === 'recommend' ? 'active' : ''}
-          onClick={() => setTab('recommend')}
-        >
-          為你推薦
-        </button>
-      </div>
+      {detailView}
 
-      {/* 全部公司用 hidden 隱藏而不是移除，切回來時搜尋條件和頁數還在 */}
-      <div hidden={tab !== 'all'}>
-        <AllCompanies isAdded={isAdded} onAddJob={onAddJob} />
+      {/* 看詳情時清單用 hidden 隱藏，返回時搜尋條件、展開的公司都還在 */}
+      <div hidden={Boolean(detailView)}>
+        <div className="tabs">
+          <button className={tab === 'all' ? 'active' : ''} onClick={() => setTab('all')}>
+            全部公司
+          </button>
+          <button
+            className={tab === 'recommend' ? 'active' : ''}
+            onClick={() => setTab('recommend')}
+          >
+            為你推薦
+          </button>
+        </div>
+
+        {/* 全部公司用 hidden 隱藏而不是移除，切回來時搜尋條件和頁數還在 */}
+        <div hidden={tab !== 'all'}>
+          <AllCompanies {...listProps} />
+        </div>
+        {tab === 'recommend' && (
+          <Recommended {...listProps} skills={skills} onGoProfile={onGoProfile} />
+        )}
       </div>
-      {tab === 'recommend' && (
-        <Recommended
-          skills={skills}
-          isAdded={isAdded}
-          onAddJob={onAddJob}
-          onGoProfile={onGoProfile}
-        />
-      )}
     </div>
   )
 }
 
 // 全部公司：關鍵字＋產業＋地點篩選，分頁顯示，點開看職缺
-function AllCompanies({ isAdded, onAddJob }) {
+function AllCompanies({ findTrackerJob, onAddJob, onApply, onOpenJob, onOpenCompany }) {
   // 搜尋條件和頁數都要記住，只記頁數的話條件不同時頁數會對不上
   const [keyword, setKeyword] = useSessionState('companySearch.keyword', '')
   const [industry, setIndustry] = useSessionState('companySearch.industry', '')
@@ -219,7 +241,11 @@ function AllCompanies({ isAdded, onAddJob }) {
 
       {shown.map((c) => (
         <div key={c.id} className="card">
-          <h3 className="company-name">{c.name}</h3>
+          <h3 className="company-name">
+            <button className="job-link" onClick={() => onOpenCompany(c.id)}>
+              {c.name}
+            </button>
+          </h3>
           <div className="hint">
             {c.industry}・{c.location}・{c.size}
           </div>
@@ -234,19 +260,21 @@ function AllCompanies({ isAdded, onAddJob }) {
                 <li key={job.id}>
                   <div className="company-job-row">
                     <div>
-                      <strong>{job.title}</strong>
+                      <button className="job-link" onClick={() => onOpenJob(job.id)}>
+                        {job.title}
+                      </button>
                       <span className="hint">
                         {' '}
                         月薪 {formatK(job.salaryMin)} ~ {formatK(job.salaryMax)}
                       </span>
                     </div>
-                    {isAdded(c.name, job.title) ? (
-                      <span className="hint">已加入</span>
-                    ) : (
-                      <button className="text-btn" onClick={() => onAddJob(c.name, job.title)}>
-                        ＋ 加入求職進度
-                      </button>
-                    )}
+                    <JobActions
+                      companyName={c.name}
+                      jobTitle={job.title}
+                      trackerJob={findTrackerJob(c.name, job.title)}
+                      onApply={onApply}
+                      onAdd={() => onAddJob(c.name, job.title)}
+                    />
                   </div>
                   {job.skills.map((s) => (
                     <span key={s} className="tag">

@@ -72,9 +72,35 @@ app.post('/api/jobs', (req, res) => {
   res.status(201).json(job)
 })
 
+// 應徵職缺：求職進度裡已有這筆就把狀態改成「已投遞」，沒有就新增一筆「已投遞」
+// 已經投遞過（或狀態更後面）就不動
+app.post('/api/jobs/apply', (req, res) => {
+  const company = req.body.company?.trim()
+  const title = req.body.title?.trim()
+  if (!company || !title) {
+    return res.status(400).json({ error: '請提供公司名稱和職稱' })
+  }
+  const jobs = readJobs()
+  let job = jobs.find((j) => j.company === company && j.title === title)
+  if (!job) {
+    job = { id: Date.now(), company, title, status: STATUSES[1] }
+    jobs.push(job)
+  } else if (job.status === STATUSES[0]) {
+    job.status = STATUSES[1]
+  }
+  writeJobs(jobs)
+  res.json(job)
+})
+
 app.delete('/api/jobs/:id', (req, res) => {
   const id = Number(req.params.id)
-  writeJobs(readJobs().filter((job) => job.id !== id))
+  const jobs = readJobs()
+  // 已應徵（狀態不是「尚未投遞」）的職缺不能刪除
+  const target = jobs.find((job) => job.id === id)
+  if (target && target.status !== STATUSES[0]) {
+    return res.status(409).json({ error: '已應徵的職缺不能刪除' })
+  }
+  writeJobs(jobs.filter((job) => job.id !== id))
   res.status(204).end()
 })
 

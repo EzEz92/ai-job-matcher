@@ -1,8 +1,18 @@
 import { useState } from 'react'
 import ConfirmDialog from '../components/ConfirmDialog'
+import { findCompanyId, findJobId } from '../data/jobLookup'
 
 // 求職進度管理：清單顯示職缺和狀態，也可以手動新增
-function JobTracker({ jobs, error, onAddJob, onDelete }) {
+// 從「尋找公司」來的職缺可以點公司或職稱看詳情（detailView 有值時顯示詳情）
+function JobTracker({
+  jobs,
+  error,
+  onAddJob,
+  onDelete,
+  detailView,
+  onOpenJob,
+  onOpenCompany,
+}) {
   const [company, setCompany] = useState('')
   const [title, setTitle] = useState('')
   const [deleting, setDeleting] = useState(null) // 準備刪除的職缺
@@ -12,6 +22,10 @@ function JobTracker({ jobs, error, onAddJob, onDelete }) {
       setCompany('')
       setTitle('')
     }
+  }
+
+  if (detailView) {
+    return <div className="page">{detailView}</div>
   }
 
   return (
@@ -51,19 +65,43 @@ function JobTracker({ jobs, error, onAddJob, onDelete }) {
             </tr>
           </thead>
           <tbody>
-            {jobs.map((job) => (
-              <tr key={job.id}>
-                <td>{job.company}</td>
-                <td>{job.title}</td>
-                {/* 狀態只顯示，不讓使用者手動更改 */}
-                <td>{job.status}</td>
-                <td>
-                  <button className="text-btn" onClick={() => setDeleting(job)}>
-                    刪除
-                  </button>
-                </td>
-              </tr>
-            ))}
+            {jobs.map((job) => {
+              // 手動新增、公司資料裡找不到的職缺沒有詳情，維持純文字
+              const detailId = findJobId(job.company, job.title)
+              const companyId = findCompanyId(job.company)
+              return (
+                <tr key={job.id}>
+                  <td>
+                    {companyId ? (
+                      <button className="job-link" onClick={() => onOpenCompany(companyId)}>
+                        {job.company}
+                      </button>
+                    ) : (
+                      job.company
+                    )}
+                  </td>
+                  <td>
+                    {detailId ? (
+                      <button className="job-link" onClick={() => onOpenJob(detailId)}>
+                        {job.title}
+                      </button>
+                    ) : (
+                      job.title
+                    )}
+                  </td>
+                  {/* 狀態只顯示，不讓使用者手動更改 */}
+                  <td>{job.status}</td>
+                  <td>
+                    {/* 已應徵（狀態不是「尚未投遞」）的職缺不能刪除 */}
+                    {job.status === '尚未投遞' && (
+                      <button className="text-btn" onClick={() => setDeleting(job)}>
+                        刪除
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              )
+            })}
           </tbody>
         </table>
       )}
