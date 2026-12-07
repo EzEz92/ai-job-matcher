@@ -26,3 +26,6 @@ dist-ssr
 # Environment variables (API keys)
 .env
 .env.*
+
+# 後端存的求職進度資料（個人資料，不上傳）
+server/data/

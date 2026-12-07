@@ -4,4 +4,10 @@ import { defineConfig } from 'vite'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  server: {
+    // 開發時把 /api 開頭的請求轉給後端（server/index.js）
+    proxy: {
+      '/api': 'http://localhost:3001',
+    },
+  },
 })

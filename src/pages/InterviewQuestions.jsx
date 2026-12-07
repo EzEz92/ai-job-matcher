@@ -1,10 +1,25 @@
 import { useState } from 'react'
-import { MOCK_QUESTIONS } from '../data/mockData'
+import { api } from '../api'
 
 // AI 面試題目產生器：貼上職缺內容 → 產生面試題目與回答方向
 function InterviewQuestions() {
   const [text, setText] = useState('')
   const [questions, setQuestions] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
+  async function handleGenerate() {
+    setLoading(true)
+    setError('')
+    try {
+      const data = await api.interview(text) // 後端目前回傳固定假資料
+      setQuestions(data.questions)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="page">
@@ -16,11 +31,12 @@ function InterviewQuestions() {
       />
       <button
         className="primary-btn"
-        onClick={() => setQuestions(MOCK_QUESTIONS)} // 目前用固定假資料
-        disabled={!text.trim()}
+        onClick={handleGenerate}
+        disabled={!text.trim() || loading}
       >
-        產生題目
+        {loading ? '產生中…' : '產生題目'}
       </button>
+      {error && <p className="error-text">{error}</p>}
 
       {questions.length > 0 && (
         <ol className="question-list">

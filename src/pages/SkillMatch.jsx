@@ -1,22 +1,34 @@
 import { useState } from 'react'
 import TagEditor from '../components/TagEditor'
+import { api } from '../api'
 
 // 技能媒合分析：從專長清單選自己的技能，和「AI 職缺分析」最後一次的結果比較
 // 預先帶入個人資料的專長標籤；在這裡增減只影響這次比對，不會改到個人資料
 function SkillMatch({ analysis, skills }) {
   const [mySkills, setMySkills] = useState(skills)
   const [result, setResult] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
   if (!analysis) {
     return <p>請先到「AI 職缺分析」分析一個職缺，再回來做技能媒合。</p>
   }
 
-  function handleMatch() {
+  // 比對在前端做，「建議加強的方向」交給後端（之後由 AI 產生）
+  async function handleMatch() {
     const jobSkills = [...analysis.requiredSkills, ...analysis.bonusSkills]
-    setResult({
-      matched: jobSkills.filter((s) => mySkills.includes(s)),
-      missing: jobSkills.filter((s) => !mySkills.includes(s)),
-    })
+    const matched = jobSkills.filter((s) => mySkills.includes(s))
+    const missing = jobSkills.filter((s) => !mySkills.includes(s))
+    setLoading(true)
+    setError('')
+    try {
+      const data = await api.matchAdvice(missing, analysis.requiredSkills)
+      setResult({ matched, missing, advice: data.advice })
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -31,10 +43,11 @@ function SkillMatch({ analysis, skills }) {
       <button
         className="primary-btn"
         onClick={handleMatch}
-        disabled={mySkills.length === 0}
+        disabled={mySkills.length === 0 || loading}
       >
-        開始比對
+        {loading ? '分析中…' : '開始比對'}
       </button>
+      {error && <p className="error-text">{error}</p>}
 
       {result && (
         <div className="card">
@@ -48,14 +61,10 @@ function SkillMatch({ analysis, skills }) {
             {result.missing.join('、') || '無'}
           </p>
           <strong>建議加強的方向：</strong>
-          {result.missing.length > 0 ? (
+          {result.advice.length > 0 ? (
             <ul>
-              {result.missing.map((skill) => (
-                <li key={skill}>
-                  {analysis.requiredSkills.includes(skill)
-                    ? `${skill} 是必要技能，建議優先學習。`
-                    : `${skill} 是加分技能，有餘力再補強。`}
-                </li>
+              {result.advice.map((text) => (
+                <li key={text}>{text}</li>
               ))}
             </ul>
           ) : (

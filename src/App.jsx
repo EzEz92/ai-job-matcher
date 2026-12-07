@@ -6,7 +6,8 @@ import JobTracker from './pages/JobTracker'
 import InterviewQuestions from './pages/InterviewQuestions'
 import Profile from './pages/Profile'
 import CompanySearch from './pages/CompanySearch'
-import { STATUSES, EMPTY_PROFILE } from './data/mockData'
+import { EMPTY_PROFILE } from './data/mockData'
+import { api } from './api'
 import { SKILLS } from './data/skills'
 import { useSessionState } from './hooks/useSessionState'
 
@@ -64,11 +65,15 @@ function App() {
   // 存在 sessionStorage，重新整理後還在，關掉分頁才清掉
   const [analysis, setAnalysis] = useSessionState('analysis', null)
 
-  // 求職進度清單，存在瀏覽器的 localStorage
-  const [jobs, setJobs] = useState(() => load('trackerJobs', []))
+  // 求職進度清單，存在後端（server/data/jobs.json）
+  const [jobs, setJobs] = useState([])
+  const [jobsError, setJobsError] = useState('')
   useEffect(() => {
-    localStorage.setItem('trackerJobs', JSON.stringify(jobs))
-  }, [jobs])
+    api
+      .getJobs()
+      .then(setJobs)
+      .catch((err) => setJobsError(err.message))
+  }, [])
 
   // 個人資料，也存在 localStorage（和預設值合併，避免缺欄位）
   // 不在專長清單裡的舊標籤會自動移除
@@ -84,12 +89,26 @@ function App() {
     }
   }, [profile])
 
-  function addJob(company, title) {
-    setJobs([...jobs, { id: Date.now(), company, title, status: STATUSES[0] }])
+  // 新增成功回傳 true，失敗跳出提示並回傳 false
+  async function addJob(company, title) {
+    try {
+      const job = await api.addJob(company, title)
+      setJobs((prev) => [...prev, job])
+      setJobsError('')
+      return true
+    } catch (err) {
+      alert(err.message)
+      return false
+    }
   }
 
-  function deleteJob(id) {
-    setJobs(jobs.filter((job) => job.id !== id))
+  async function deleteJob(id) {
+    try {
+      await api.deleteJob(id)
+      setJobs((prev) => prev.filter((job) => job.id !== id))
+    } catch (err) {
+      alert(err.message)
+    }
   }
 
   function renderPage() {
@@ -108,6 +127,7 @@ function App() {
         return (
           <JobTracker
             jobs={jobs}
+            error={jobsError}
             onAddJob={addJob}
             onDelete={deleteJob}
           />

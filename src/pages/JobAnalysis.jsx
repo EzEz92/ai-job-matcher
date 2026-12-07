@@ -1,21 +1,32 @@
 import { useState } from 'react'
-import { MOCK_ANALYSIS } from '../data/mockData'
+import { api } from '../api'
 
 // AI 職缺分析：貼上職缺內容 → 整理出職位名稱、必要技能、加分技能、工作內容
 function JobAnalysis({ analysis, onAnalyze, onAddJob }) {
   const [text, setText] = useState('')
   const [company, setCompany] = useState('')
   const [added, setAdded] = useState(false)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
 
-  function handleAnalyze() {
-    onAnalyze(MOCK_ANALYSIS) // 目前用固定假資料
-    setAdded(false)
+  async function handleAnalyze() {
+    setLoading(true)
+    setError('')
+    try {
+      onAnalyze(await api.analyze(text)) // 後端目前回傳固定假資料
+      setAdded(false)
+    } catch (err) {
+      setError(err.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
-  function handleAdd() {
-    onAddJob(company.trim(), analysis.title)
-    setCompany('')
-    setAdded(true)
+  async function handleAdd() {
+    if (await onAddJob(company.trim(), analysis.title)) {
+      setCompany('')
+      setAdded(true)
+    }
   }
 
   return (
@@ -29,10 +40,11 @@ function JobAnalysis({ analysis, onAnalyze, onAddJob }) {
       <button
         className="primary-btn"
         onClick={handleAnalyze}
-        disabled={!text.trim()}
+        disabled={!text.trim() || loading}
       >
-        分析
+        {loading ? '分析中…' : '分析'}
       </button>
+      {error && <p className="error-text">{error}</p>}
 
       {analysis && (
         <div className="card">

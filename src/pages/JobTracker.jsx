@@ -2,15 +2,16 @@ import { useState } from 'react'
 import ConfirmDialog from '../components/ConfirmDialog'
 
 // 求職進度管理：清單顯示職缺和狀態，也可以手動新增
-function JobTracker({ jobs, onAddJob, onDelete }) {
+function JobTracker({ jobs, error, onAddJob, onDelete }) {
   const [company, setCompany] = useState('')
   const [title, setTitle] = useState('')
   const [deleting, setDeleting] = useState(null) // 準備刪除的職缺
 
-  function handleAdd() {
-    onAddJob(company.trim(), title.trim())
-    setCompany('')
-    setTitle('')
+  async function handleAdd() {
+    if (await onAddJob(company.trim(), title.trim())) {
+      setCompany('')
+      setTitle('')
+    }
   }
 
   return (
@@ -34,6 +35,8 @@ function JobTracker({ jobs, onAddJob, onDelete }) {
           新增
         </button>
       </div>
+
+      {error && <p className="error-text">{error}</p>}
 
       {jobs.length === 0 ? (
         <p>目前還沒有職缺。</p>
