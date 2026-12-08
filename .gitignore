@@ -29,3 +29,7 @@ dist-ssr
 
 # 後端存的求職進度資料（個人資料，不上傳）
 server/data/
+
+# Python 虛擬環境和快取
+server/.venv/
+__pycache__/

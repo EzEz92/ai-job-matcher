@@ -4,16 +4,16 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n web,api -c magenta,cyan \"vite\" \"node --watch server/index.js\"",
+    "dev": "concurrently -n web,api -c magenta,cyan \"vite\" \"server\\.venv\\Scripts\\python.exe -m uvicorn main:app --app-dir server --port 3001 --reload --reload-dir server --reload-exclude .venv\"",
     "dev:web": "vite",
-    "server": "node --watch server/index.js",
+    "server": "server\\.venv\\Scripts\\python.exe -m uvicorn main:app --app-dir server --port 3001 --reload --reload-dir server --reload-exclude .venv",
     "build": "vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "gen:companies": "node scripts/generateCompanies.js"
+    "gen:companies": "node scripts/generateCompanies.js",
+    "server:install": "python -m venv server/.venv && server\\.venv\\Scripts\\python.exe -m pip install --no-cache-dir -r server/requirements.txt"
   },
   "dependencies": {
-    "express": "^5.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
