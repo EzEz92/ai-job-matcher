@@ -26,6 +26,11 @@
       {
         "id": 1,
         "title": "課程規劃師",
+        "tags": [
+          "課程規劃師",
+          "程式講師",
+          "招生顧問"
+        ],
         "salaryMin": 39000,
         "salaryMax": 51000,
         "skills": [
@@ -37,6 +42,9 @@
       {
         "id": 2,
         "title": "招生顧問",
+        "tags": [
+          "招生顧問"
+        ],
         "salaryMin": 34000,
         "salaryMax": 44000,
         "skills": [
@@ -47,7 +55,10 @@
       },
       {
         "id": 3,
-        "title": "程式講師",
+        "title": "程式教育講師",
+        "tags": [
+          "程式講師"
+        ],
         "salaryMin": 50000,
         "salaryMax": 68000,
         "skills": [
@@ -81,7 +92,12 @@
     "jobs": [
       {
         "id": 4,
-        "title": "製程工程師",
+        "title": "生產技術工程師",
+        "tags": [
+          "製程工程師",
+          "設備工程師",
+          "品保工程師"
+        ],
         "salaryMin": 53000,
         "salaryMax": 66000,
         "skills": [
@@ -117,7 +133,12 @@
     "jobs": [
       {
         "id": 5,
-        "title": "資料分析師",
+        "title": "BI 分析師",
+        "tags": [
+          "資料分析師",
+          "風險管理專員",
+          "後端工程師"
+        ],
         "salaryMin": 59000,
         "salaryMax": 75000,
         "skills": [
@@ -151,7 +172,10 @@
     "jobs": [
       {
         "id": 6,
-        "title": "招生顧問",
+        "title": "招生專員",
+        "tags": [
+          "招生顧問"
+        ],
         "salaryMin": 35000,
         "salaryMax": 50000,
         "skills": [
@@ -188,6 +212,9 @@
       {
         "id": 7,
         "title": "招生顧問",
+        "tags": [
+          "招生顧問"
+        ],
         "salaryMin": 33000,
         "salaryMax": 46000,
         "skills": [
@@ -198,7 +225,12 @@
       },
       {
         "id": 8,
-        "title": "課程規劃師",
+        "title": "課程設計師",
+        "tags": [
+          "課程規劃師",
+          "招生顧問",
+          "程式講師"
+        ],
         "salaryMin": 41000,
         "salaryMax": 49000,
         "skills": [
@@ -209,7 +241,11 @@
       },
       {
         "id": 9,
-        "title": "程式講師",
+        "title": "程式設計講師",
+        "tags": [
+          "程式講師",
+          "課程規劃師"
+        ],
         "salaryMin": 52000,
         "salaryMax": 64000,
         "skills": [
@@ -245,6 +281,10 @@
       {
         "id": 10,
         "title": "法規專員",
+        "tags": [
+          "法規專員",
+          "研究助理"
+        ],
         "salaryMin": 43000,
         "salaryMax": 59000,
         "skills": [
@@ -255,7 +295,10 @@
       },
       {
         "id": 11,
-        "title": "生物資訊工程師",
+        "title": "生物資訊研究員",
+        "tags": [
+          "生物資訊工程師"
+        ],
         "salaryMin": 60000,
         "salaryMax": 81000,
         "skills": [
@@ -265,7 +308,12 @@
       },
       {
         "id": 12,
-        "title": "業務代表",
+        "title": "醫材業務代表",
+        "tags": [
+          "業務代表",
+          "客服專員",
+          "法規專員"
+        ],
         "salaryMin": 44000,
         "salaryMax": 55000,
         "skills": [
@@ -300,7 +348,11 @@
     "jobs": [
       {
         "id": 13,
-        "title": "門市店長",
+        "title": "分店店長",
+        "tags": [
+          "門市店長",
+          "客服專員"
+        ],
         "salaryMin": 40000,
         "salaryMax": 51000,
         "skills": [
@@ -311,7 +363,12 @@
       },
       {
         "id": 14,
-        "title": "食品研發",
+        "title": "產品研發人員",
+        "tags": [
+          "食品研發",
+          "廚師",
+          "研究助理"
+        ],
         "salaryMin": 39000,
         "salaryMax": 49000,
         "skills": [
@@ -348,7 +405,12 @@
     "jobs": [
       {
         "id": 15,
-        "title": "理財專員",
+        "title": "財富管理顧問",
+        "tags": [
+          "理財專員",
+          "業務代表",
+          "保險業務"
+        ],
         "salaryMin": 38000,
         "salaryMax": 53000,
         "skills": [
@@ -359,7 +421,10 @@
       },
       {
         "id": 16,
-        "title": "風險管理專員",
+        "title": "風險控管專員",
+        "tags": [
+          "風險管理專員"
+        ],
         "salaryMin": 52000,
         "salaryMax": 74000,
         "skills": [
@@ -369,7 +434,11 @@
       },
       {
         "id": 17,
-        "title": "保險業務",
+        "title": "保險業務專員",
+        "tags": [
+          "保險業務",
+          "業務代表"
+        ],
         "salaryMin": 37000,
         "salaryMax": 51000,
         "skills": [
@@ -403,7 +472,12 @@
     "jobs": [
       {
         "id": 18,
-        "title": "理財專員",
+        "title": "個人金融專員",
+        "tags": [
+          "理財專員",
+          "業務代表",
+          "保險業務"
+        ],
         "salaryMin": 38000,
         "salaryMax": 49000,
         "skills": [
@@ -441,6 +515,10 @@
       {
         "id": 19,
         "title": "倉儲主管",
+        "tags": [
+          "倉儲主管",
+          "物流管理師"
+        ],
         "salaryMin": 44000,
         "salaryMax": 53000,
         "skills": [
@@ -452,6 +530,9 @@
       {
         "id": 20,
         "title": "路線規劃工程師",
+        "tags": [
+          "路線規劃工程師"
+        ],
         "salaryMin": 54000,
         "salaryMax": 75000,
         "skills": [
@@ -462,7 +543,11 @@
       },
       {
         "id": 21,
-        "title": "物流管理師",
+        "title": "物流專員",
+        "tags": [
+          "物流管理師",
+          "採購專員"
+        ],
         "salaryMin": 38000,
         "salaryMax": 49000,
         "skills": [
@@ -497,7 +582,11 @@
     "jobs": [
       {
         "id": 22,
-        "title": "倉儲主管",
+        "title": "倉庫管理員",
+        "tags": [
+          "倉儲主管",
+          "物流管理師"
+        ],
         "salaryMin": 47000,
         "salaryMax": 58000,
         "skills": [
@@ -508,7 +597,12 @@
       },
       {
         "id": 23,
-        "title": "物流管理師",
+        "title": "物流專員",
+        "tags": [
+          "物流管理師",
+          "倉儲主管",
+          "採購專員"
+        ],
         "salaryMin": 45000,
         "salaryMax": 52000,
         "skills": [
@@ -519,7 +613,12 @@
       },
       {
         "id": 24,
-        "title": "路線規劃工程師",
+        "title": "配送最佳化工程師",
+        "tags": [
+          "路線規劃工程師",
+          "資料分析師",
+          "後端工程師"
+        ],
         "salaryMin": 56000,
         "salaryMax": 75000,
         "skills": [
@@ -554,7 +653,11 @@
     "jobs": [
       {
         "id": 25,
-        "title": "QA 測試工程師",
+        "title": "自動化測試工程師",
+        "tags": [
+          "QA 測試工程師",
+          "品保工程師"
+        ],
         "salaryMin": 45000,
         "salaryMax": 54000,
         "skills": [
@@ -565,12 +668,34 @@
       },
       {
         "id": 26,
-        "title": "產品經理",
+        "title": "PM 專案經理",
+        "tags": [
+          "產品經理",
+          "資料分析師"
+        ],
         "salaryMin": 61000,
         "salaryMax": 82000,
         "skills": [
           "Jira",
           "需求分析"
+        ]
+      },
+      {
+        "id": 105,
+        "title": "React 前端工程師",
+        "tags": [
+          "前端工程師",
+          "全端工程師",
+          "UI/UX 設計師"
+        ],
+        "salaryMin": 42000,
+        "salaryMax": 74000,
+        "skills": [
+          "JavaScript",
+          "TypeScript",
+          "HTML",
+          "React",
+          "Git"
         ]
       }
     ]
@@ -601,6 +726,9 @@
       {
         "id": 27,
         "title": "研究助理",
+        "tags": [
+          "研究助理"
+        ],
         "salaryMin": 36000,
         "salaryMax": 50000,
         "skills": [
@@ -611,6 +739,9 @@
       {
         "id": 28,
         "title": "法規專員",
+        "tags": [
+          "法規專員"
+        ],
         "salaryMin": 47000,
         "salaryMax": 57000,
         "skills": [
@@ -646,7 +777,12 @@
     "jobs": [
       {
         "id": 29,
-        "title": "QA 測試工程師",
+        "title": "品質保證工程師",
+        "tags": [
+          "QA 測試工程師",
+          "後端工程師",
+          "品保工程師"
+        ],
         "salaryMin": 45000,
         "salaryMax": 56000,
         "skills": [
@@ -656,7 +792,12 @@
       },
       {
         "id": 30,
-        "title": "全端工程師",
+        "title": "網站開發工程師",
+        "tags": [
+          "全端工程師",
+          "前端工程師",
+          "後端工程師"
+        ],
         "salaryMin": 56000,
         "salaryMax": 81000,
         "skills": [
@@ -664,6 +805,21 @@
           "TypeScript",
           "Git",
           "React"
+        ]
+      },
+      {
+        "id": 106,
+        "title": "網頁前端開發工程師",
+        "tags": [
+          "前端工程師",
+          "UI/UX 設計師"
+        ],
+        "salaryMin": 53000,
+        "salaryMax": 68000,
+        "skills": [
+          "Git",
+          "React",
+          "TypeScript"
         ]
       }
     ]
@@ -693,7 +849,11 @@
     "jobs": [
       {
         "id": 31,
-        "title": "保險業務",
+        "title": "保險規劃顧問",
+        "tags": [
+          "保險業務",
+          "業務代表"
+        ],
         "salaryMin": 41000,
         "salaryMax": 50000,
         "skills": [
@@ -730,7 +890,10 @@
     "jobs": [
       {
         "id": 32,
-        "title": "品牌行銷",
+        "title": "行銷專員",
+        "tags": [
+          "品牌行銷"
+        ],
         "salaryMin": 40000,
         "salaryMax": 55000,
         "skills": [
@@ -742,6 +905,10 @@
       {
         "id": 33,
         "title": "廚師",
+        "tags": [
+          "廚師",
+          "食品研發"
+        ],
         "salaryMin": 37000,
         "salaryMax": 49000,
         "skills": [
@@ -777,7 +944,11 @@
     "jobs": [
       {
         "id": 34,
-        "title": "業務代表",
+        "title": "醫材業務代表",
+        "tags": [
+          "業務代表",
+          "客服專員"
+        ],
         "salaryMin": 46000,
         "salaryMax": 56000,
         "skills": [
@@ -787,7 +958,10 @@
       },
       {
         "id": 35,
-        "title": "研究助理",
+        "title": "研發助理",
+        "tags": [
+          "研究助理"
+        ],
         "salaryMin": 39000,
         "salaryMax": 48000,
         "skills": [
@@ -797,7 +971,10 @@
       },
       {
         "id": 36,
-        "title": "法規專員",
+        "title": "法規事務專員",
+        "tags": [
+          "法規專員"
+        ],
         "salaryMin": 47000,
         "salaryMax": 60000,
         "skills": [
@@ -832,7 +1009,10 @@
     "jobs": [
       {
         "id": 37,
-        "title": "UI/UX 設計師",
+        "title": "介面設計師",
+        "tags": [
+          "UI/UX 設計師"
+        ],
         "salaryMin": 41000,
         "salaryMax": 57000,
         "skills": [
@@ -843,7 +1023,12 @@
       },
       {
         "id": 38,
-        "title": "平面設計師",
+        "title": "視覺設計師",
+        "tags": [
+          "平面設計師",
+          "UI/UX 設計師",
+          "遊戲美術"
+        ],
         "salaryMin": 33000,
         "salaryMax": 41000,
         "skills": [
@@ -879,7 +1064,11 @@
     "jobs": [
       {
         "id": 39,
-        "title": "遊戲企劃",
+        "title": "關卡企劃",
+        "tags": [
+          "遊戲企劃",
+          "產品經理"
+        ],
         "salaryMin": 38000,
         "salaryMax": 53000,
         "skills": [
@@ -915,7 +1104,11 @@
     "jobs": [
       {
         "id": 40,
-        "title": "生物資訊工程師",
+        "title": "基因資料分析師",
+        "tags": [
+          "生物資訊工程師",
+          "研究助理"
+        ],
         "salaryMin": 50000,
         "salaryMax": 73000,
         "skills": [
@@ -925,7 +1118,12 @@
       },
       {
         "id": 41,
-        "title": "研究助理",
+        "title": "研究專員",
+        "tags": [
+          "研究助理",
+          "生物資訊工程師",
+          "食品研發"
+        ],
         "salaryMin": 38000,
         "salaryMax": 49000,
         "skills": [
@@ -937,6 +1135,10 @@
       {
         "id": 42,
         "title": "法規專員",
+        "tags": [
+          "法規專員",
+          "研究助理"
+        ],
         "salaryMin": 49000,
         "salaryMax": 60000,
         "skills": [
@@ -971,6 +1173,9 @@
       {
         "id": 43,
         "title": "數位廣告專員",
+        "tags": [
+          "數位廣告專員"
+        ],
         "salaryMin": 39000,
         "salaryMax": 55000,
         "skills": [
@@ -981,7 +1186,11 @@
       },
       {
         "id": 44,
-        "title": "客服專員",
+        "title": "線上客服",
+        "tags": [
+          "客服專員",
+          "招生顧問"
+        ],
         "salaryMin": 31000,
         "salaryMax": 38000,
         "skills": [
@@ -992,7 +1201,12 @@
       },
       {
         "id": 45,
-        "title": "電商營運專員",
+        "title": "電商企劃",
+        "tags": [
+          "電商營運專員",
+          "數位廣告專員",
+          "品牌行銷"
+        ],
         "salaryMin": 39000,
         "salaryMax": 53000,
         "skills": [
@@ -1026,7 +1240,12 @@
     "jobs": [
       {
         "id": 46,
-        "title": "食品研發",
+        "title": "食品研發專員",
+        "tags": [
+          "食品研發",
+          "研究助理",
+          "廚師"
+        ],
         "salaryMin": 42000,
         "salaryMax": 51000,
         "skills": [
@@ -1063,7 +1282,12 @@
     "jobs": [
       {
         "id": 47,
-        "title": "遊戲企劃",
+        "title": "遊戲系統企劃",
+        "tags": [
+          "遊戲企劃",
+          "產品經理",
+          "社群營運"
+        ],
         "salaryMin": 42000,
         "salaryMax": 51000,
         "skills": [
@@ -1074,7 +1298,11 @@
       },
       {
         "id": 48,
-        "title": "遊戲美術",
+        "title": "遊戲場景美術",
+        "tags": [
+          "遊戲美術",
+          "UI/UX 設計師"
+        ],
         "salaryMin": 43000,
         "salaryMax": 60000,
         "skills": [
@@ -1110,7 +1338,11 @@
     "jobs": [
       {
         "id": 49,
-        "title": "門市店長",
+        "title": "門市主管",
+        "tags": [
+          "門市店長",
+          "客服專員"
+        ],
         "salaryMin": 36000,
         "salaryMax": 51000,
         "skills": [
@@ -1121,7 +1353,10 @@
       },
       {
         "id": 50,
-        "title": "品牌行銷",
+        "title": "行銷專員",
+        "tags": [
+          "品牌行銷"
+        ],
         "salaryMin": 40000,
         "salaryMax": 52000,
         "skills": [
@@ -1156,7 +1391,11 @@
     "jobs": [
       {
         "id": 51,
-        "title": "數位廣告專員",
+        "title": "成效行銷專員",
+        "tags": [
+          "數位廣告專員",
+          "電商營運專員"
+        ],
         "salaryMin": 44000,
         "salaryMax": 59000,
         "skills": [
@@ -1192,6 +1431,9 @@
       {
         "id": 52,
         "title": "生物資訊工程師",
+        "tags": [
+          "生物資訊工程師"
+        ],
         "salaryMin": 60000,
         "salaryMax": 80000,
         "skills": [
@@ -1204,6 +1446,10 @@
       {
         "id": 53,
         "title": "研究助理",
+        "tags": [
+          "研究助理",
+          "食品研發"
+        ],
         "salaryMin": 35000,
         "salaryMax": 46000,
         "skills": [
@@ -1238,7 +1484,10 @@
     "jobs": [
       {
         "id": 54,
-        "title": "社群營運",
+        "title": "社群小編",
+        "tags": [
+          "社群營運"
+        ],
         "salaryMin": 34000,
         "salaryMax": 50000,
         "skills": [
@@ -1248,7 +1497,12 @@
       },
       {
         "id": 55,
-        "title": "遊戲企劃",
+        "title": "關卡企劃",
+        "tags": [
+          "遊戲企劃",
+          "社群營運",
+          "產品經理"
+        ],
         "salaryMin": 42000,
         "salaryMax": 56000,
         "skills": [
@@ -1258,7 +1512,11 @@
       },
       {
         "id": 56,
-        "title": "遊戲程式設計師",
+        "title": "遊戲開發工程師",
+        "tags": [
+          "遊戲程式設計師",
+          "前端工程師"
+        ],
         "salaryMin": 62000,
         "salaryMax": 81000,
         "skills": [
@@ -1293,7 +1551,12 @@
     "jobs": [
       {
         "id": 57,
-        "title": "韌體工程師",
+        "title": "嵌入式軟體工程師",
+        "tags": [
+          "韌體工程師",
+          "設備工程師",
+          "後端工程師"
+        ],
         "salaryMin": 56000,
         "salaryMax": 82000,
         "skills": [
@@ -1305,7 +1568,12 @@
       },
       {
         "id": 58,
-        "title": "品保工程師",
+        "title": "品管工程師",
+        "tags": [
+          "品保工程師",
+          "QA 測試工程師",
+          "製程工程師"
+        ],
         "salaryMin": 43000,
         "salaryMax": 57000,
         "skills": [
@@ -1340,7 +1608,10 @@
     "jobs": [
       {
         "id": 59,
-        "title": "研究助理",
+        "title": "實驗室研究助理",
+        "tags": [
+          "研究助理"
+        ],
         "salaryMin": 40000,
         "salaryMax": 47000,
         "skills": [
@@ -1351,7 +1622,10 @@
       },
       {
         "id": 60,
-        "title": "業務代表",
+        "title": "醫療業務專員",
+        "tags": [
+          "業務代表"
+        ],
         "salaryMin": 39000,
         "salaryMax": 60000,
         "skills": [
@@ -1387,6 +1661,11 @@
       {
         "id": 61,
         "title": "課程規劃師",
+        "tags": [
+          "課程規劃師",
+          "招生顧問",
+          "程式講師"
+        ],
         "salaryMin": 36000,
         "salaryMax": 51000,
         "skills": [
@@ -1420,7 +1699,10 @@
     "jobs": [
       {
         "id": 62,
-        "title": "程式講師",
+        "title": "Python 講師",
+        "tags": [
+          "程式講師"
+        ],
         "salaryMin": 52000,
         "salaryMax": 61000,
         "skills": [
@@ -1431,7 +1713,11 @@
       },
       {
         "id": 63,
-        "title": "課程規劃師",
+        "title": "課程設計師",
+        "tags": [
+          "課程規劃師",
+          "招生顧問"
+        ],
         "salaryMin": 38000,
         "salaryMax": 49000,
         "skills": [
@@ -1442,7 +1728,11 @@
       },
       {
         "id": 64,
-        "title": "招生顧問",
+        "title": "課程顧問",
+        "tags": [
+          "招生顧問",
+          "業務代表"
+        ],
         "salaryMin": 37000,
         "salaryMax": 48000,
         "skills": [
@@ -1477,6 +1767,11 @@
       {
         "id": 65,
         "title": "品牌行銷",
+        "tags": [
+          "品牌行銷",
+          "數位廣告專員",
+          "社群營運"
+        ],
         "salaryMin": 40000,
         "salaryMax": 54000,
         "skills": [
@@ -1486,7 +1781,10 @@
       },
       {
         "id": 66,
-        "title": "廚師",
+        "title": "廚務人員",
+        "tags": [
+          "廚師"
+        ],
         "salaryMin": 39000,
         "salaryMax": 47000,
         "skills": [
@@ -1498,6 +1796,9 @@
       {
         "id": 67,
         "title": "食品研發",
+        "tags": [
+          "食品研發"
+        ],
         "salaryMin": 46000,
         "salaryMax": 54000,
         "skills": [
@@ -1535,6 +1836,10 @@
       {
         "id": 68,
         "title": "風險管理專員",
+        "tags": [
+          "風險管理專員",
+          "資料分析師"
+        ],
         "salaryMin": 52000,
         "salaryMax": 69000,
         "skills": [
@@ -1545,6 +1850,9 @@
       {
         "id": 69,
         "title": "資料分析師",
+        "tags": [
+          "資料分析師"
+        ],
         "salaryMin": 56000,
         "salaryMax": 74000,
         "skills": [
@@ -1581,7 +1889,12 @@
     "jobs": [
       {
         "id": 70,
-        "title": "課程規劃師",
+        "title": "課程設計師",
+        "tags": [
+          "課程規劃師",
+          "招生顧問",
+          "程式講師"
+        ],
         "salaryMin": 40000,
         "salaryMax": 48000,
         "skills": [
@@ -1617,12 +1930,31 @@
       {
         "id": 71,
         "title": "QA 測試工程師",
+        "tags": [
+          "QA 測試工程師",
+          "後端工程師"
+        ],
         "salaryMin": 40000,
         "salaryMax": 53000,
         "skills": [
           "Selenium",
           "Python",
           "Jira"
+        ]
+      },
+      {
+        "id": 107,
+        "title": "網頁前端開發工程師",
+        "tags": [
+          "前端工程師"
+        ],
+        "salaryMin": 49000,
+        "salaryMax": 72000,
+        "skills": [
+          "CSS",
+          "React",
+          "HTML",
+          "JavaScript"
         ]
       }
     ]
@@ -1653,7 +1985,12 @@
     "jobs": [
       {
         "id": 72,
-        "title": "產品經理",
+        "title": "產品企劃",
+        "tags": [
+          "產品經理",
+          "UI/UX 設計師",
+          "資料分析師"
+        ],
         "salaryMin": 57000,
         "salaryMax": 84000,
         "skills": [
@@ -1665,6 +2002,9 @@
       {
         "id": 73,
         "title": "QA 測試工程師",
+        "tags": [
+          "QA 測試工程師"
+        ],
         "salaryMin": 41000,
         "salaryMax": 52000,
         "skills": [
@@ -1676,13 +2016,33 @@
       },
       {
         "id": 74,
-        "title": "後端工程師",
+        "title": "資深後端工程師",
+        "tags": [
+          "後端工程師",
+          "資料分析師",
+          "全端工程師"
+        ],
         "salaryMin": 49000,
         "salaryMax": 77000,
         "skills": [
           "Docker",
           "Linux",
           "Python"
+        ]
+      },
+      {
+        "id": 108,
+        "title": "Web 介面工程師",
+        "tags": [
+          "前端工程師"
+        ],
+        "salaryMin": 50000,
+        "salaryMax": 69000,
+        "skills": [
+          "CSS",
+          "JavaScript",
+          "TypeScript",
+          "HTML"
         ]
       }
     ]
@@ -1713,7 +2073,11 @@
     "jobs": [
       {
         "id": 75,
-        "title": "社群營運",
+        "title": "玩家社群經理",
+        "tags": [
+          "社群營運",
+          "品牌行銷"
+        ],
         "salaryMin": 36000,
         "salaryMax": 48000,
         "skills": [
@@ -1749,7 +2113,11 @@
     "jobs": [
       {
         "id": 76,
-        "title": "倉儲主管",
+        "title": "倉管組長",
+        "tags": [
+          "倉儲主管",
+          "物流管理師"
+        ],
         "salaryMin": 46000,
         "salaryMax": 57000,
         "skills": [
@@ -1760,7 +2128,10 @@
       },
       {
         "id": 77,
-        "title": "路線規劃工程師",
+        "title": "物流演算法工程師",
+        "tags": [
+          "路線規劃工程師"
+        ],
         "salaryMin": 48000,
         "salaryMax": 64000,
         "skills": [
@@ -1796,6 +2167,10 @@
       {
         "id": 78,
         "title": "平面設計師",
+        "tags": [
+          "平面設計師",
+          "UI/UX 設計師"
+        ],
         "salaryMin": 34000,
         "salaryMax": 45000,
         "skills": [
@@ -1805,7 +2180,12 @@
       },
       {
         "id": 79,
-        "title": "影片剪輯師",
+        "title": "影片製作專員",
+        "tags": [
+          "影片剪輯師",
+          "社群營運",
+          "文案企劃"
+        ],
         "salaryMin": 35000,
         "salaryMax": 43000,
         "skills": [
@@ -1816,7 +2196,11 @@
       },
       {
         "id": 80,
-        "title": "文案企劃",
+        "title": "內容行銷專員",
+        "tags": [
+          "文案企劃",
+          "品牌行銷"
+        ],
         "salaryMin": 33000,
         "salaryMax": 47000,
         "skills": [
@@ -1851,7 +2235,12 @@
     "jobs": [
       {
         "id": 81,
-        "title": "平面設計師",
+        "title": "品牌設計師",
+        "tags": [
+          "平面設計師",
+          "UI/UX 設計師",
+          "遊戲美術"
+        ],
         "salaryMin": 35000,
         "salaryMax": 44000,
         "skills": [
@@ -1886,7 +2275,12 @@
     "jobs": [
       {
         "id": 82,
-        "title": "品保工程師",
+        "title": "供應商品質工程師",
+        "tags": [
+          "品保工程師",
+          "QA 測試工程師",
+          "製程工程師"
+        ],
         "salaryMin": 44000,
         "salaryMax": 55000,
         "skills": [
@@ -1897,7 +2291,12 @@
       },
       {
         "id": 83,
-        "title": "韌體工程師",
+        "title": "嵌入式軟體工程師",
+        "tags": [
+          "韌體工程師",
+          "設備工程師",
+          "後端工程師"
+        ],
         "salaryMin": 63000,
         "salaryMax": 84000,
         "skills": [
@@ -1907,7 +2306,11 @@
       },
       {
         "id": 84,
-        "title": "製程工程師",
+        "title": "製程技術工程師",
+        "tags": [
+          "製程工程師",
+          "品保工程師"
+        ],
         "salaryMin": 55000,
         "salaryMax": 68000,
         "skills": [
@@ -1943,6 +2346,10 @@
       {
         "id": 85,
         "title": "物流管理師",
+        "tags": [
+          "物流管理師",
+          "採購專員"
+        ],
         "salaryMin": 45000,
         "salaryMax": 58000,
         "skills": [
@@ -1954,6 +2361,10 @@
       {
         "id": 86,
         "title": "倉儲主管",
+        "tags": [
+          "倉儲主管",
+          "物流管理師"
+        ],
         "salaryMin": 40000,
         "salaryMax": 59000,
         "skills": [
@@ -1989,7 +2400,12 @@
     "jobs": [
       {
         "id": 87,
-        "title": "資料分析師",
+        "title": "資料科學家",
+        "tags": [
+          "資料分析師",
+          "後端工程師",
+          "風險管理專員"
+        ],
         "salaryMin": 56000,
         "salaryMax": 69000,
         "skills": [
@@ -2001,7 +2417,11 @@
       },
       {
         "id": 88,
-        "title": "風險管理專員",
+        "title": "風控分析師",
+        "tags": [
+          "風險管理專員",
+          "資料分析師"
+        ],
         "salaryMin": 50000,
         "salaryMax": 68000,
         "skills": [
@@ -2036,7 +2456,10 @@
     "jobs": [
       {
         "id": 89,
-        "title": "程式講師",
+        "title": "程式設計講師",
+        "tags": [
+          "程式講師"
+        ],
         "salaryMin": 52000,
         "salaryMax": 62000,
         "skills": [
@@ -2047,7 +2470,10 @@
       },
       {
         "id": 90,
-        "title": "課程規劃師",
+        "title": "課程設計師",
+        "tags": [
+          "課程規劃師"
+        ],
         "salaryMin": 41000,
         "salaryMax": 49000,
         "skills": [
@@ -2084,6 +2510,10 @@
       {
         "id": 91,
         "title": "社群營運",
+        "tags": [
+          "社群營運",
+          "品牌行銷"
+        ],
         "salaryMin": 39000,
         "salaryMax": 46000,
         "skills": [
@@ -2094,7 +2524,11 @@
       },
       {
         "id": 92,
-        "title": "遊戲程式設計師",
+        "title": "Unity 工程師",
+        "tags": [
+          "遊戲程式設計師",
+          "後端工程師"
+        ],
         "salaryMin": 53000,
         "salaryMax": 84000,
         "skills": [
@@ -2104,7 +2538,10 @@
       },
       {
         "id": 93,
-        "title": "遊戲美術",
+        "title": "遊戲場景美術",
+        "tags": [
+          "遊戲美術"
+        ],
         "salaryMin": 42000,
         "salaryMax": 55000,
         "skills": [
@@ -2138,7 +2575,10 @@
     "jobs": [
       {
         "id": 94,
-        "title": "客服專員",
+        "title": "客戶服務人員",
+        "tags": [
+          "客服專員"
+        ],
         "salaryMin": 30000,
         "salaryMax": 39000,
         "skills": [
@@ -2176,6 +2616,11 @@
       {
         "id": 95,
         "title": "數位廣告專員",
+        "tags": [
+          "數位廣告專員",
+          "品牌行銷",
+          "電商營運專員"
+        ],
         "salaryMin": 43000,
         "salaryMax": 60000,
         "skills": [
@@ -2186,6 +2631,10 @@
       {
         "id": 96,
         "title": "採購專員",
+        "tags": [
+          "採購專員",
+          "物流管理師"
+        ],
         "salaryMin": 37000,
         "salaryMax": 50000,
         "skills": [
@@ -2221,6 +2670,10 @@
       {
         "id": 97,
         "title": "倉儲主管",
+        "tags": [
+          "倉儲主管",
+          "物流管理師"
+        ],
         "salaryMin": 42000,
         "salaryMax": 52000,
         "skills": [
@@ -2231,7 +2684,11 @@
       },
       {
         "id": 98,
-        "title": "路線規劃工程師",
+        "title": "配送最佳化工程師",
+        "tags": [
+          "路線規劃工程師",
+          "資料分析師"
+        ],
         "salaryMin": 50000,
         "salaryMax": 65000,
         "skills": [
@@ -2265,7 +2722,10 @@
     "jobs": [
       {
         "id": 99,
-        "title": "倉儲主管",
+        "title": "物流中心主管",
+        "tags": [
+          "倉儲主管"
+        ],
         "salaryMin": 46000,
         "salaryMax": 58000,
         "skills": [
@@ -2276,7 +2736,11 @@
       },
       {
         "id": 100,
-        "title": "物流管理師",
+        "title": "物流規劃師",
+        "tags": [
+          "物流管理師",
+          "倉儲主管"
+        ],
         "salaryMin": 43000,
         "salaryMax": 53000,
         "skills": [
@@ -2287,7 +2751,11 @@
       },
       {
         "id": 101,
-        "title": "路線規劃工程師",
+        "title": "物流演算法工程師",
+        "tags": [
+          "路線規劃工程師",
+          "資料分析師"
+        ],
         "salaryMin": 54000,
         "salaryMax": 74000,
         "skills": [
@@ -2322,7 +2790,11 @@
     "jobs": [
       {
         "id": 102,
-        "title": "倉儲主管",
+        "title": "倉庫管理員",
+        "tags": [
+          "倉儲主管",
+          "物流管理師"
+        ],
         "salaryMin": 43000,
         "salaryMax": 55000,
         "skills": [
@@ -2334,6 +2806,11 @@
       {
         "id": 103,
         "title": "路線規劃工程師",
+        "tags": [
+          "路線規劃工程師",
+          "後端工程師",
+          "資料分析師"
+        ],
         "salaryMin": 58000,
         "salaryMax": 71000,
         "skills": [
@@ -2344,7 +2821,12 @@
       },
       {
         "id": 104,
-        "title": "物流管理師",
+        "title": "物流專員",
+        "tags": [
+          "物流管理師",
+          "倉儲主管",
+          "採購專員"
+        ],
         "salaryMin": 40000,
         "salaryMax": 52000,
         "skills": [

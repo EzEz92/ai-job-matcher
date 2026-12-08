@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { findCompany, formatK } from '../data/jobLookup'
 import JobActions from '../components/JobActions'
+import JobTags from '../components/JobTags'
 
 // 公司介紹頁：公司簡介、基本資料、福利、徵才職缺（可以直接應徵）
 function CompanyDetail({ companyId, findTrackerJob, onAddJob, onApply, onOpenJob, onBack }) {
@@ -97,6 +98,7 @@ function CompanyDetail({ companyId, findTrackerJob, onAddJob, onApply, onOpenJob
                   onAdd={() => onAddJob(company.name, job.title)}
                 />
               </div>
+              <JobTags tags={job.tags} />
               {job.skills.map((s) => (
                 <span key={s} className="tag">
                   {s}

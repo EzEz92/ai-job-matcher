@@ -487,33 +487,13 @@
   background: #fff;
 }
 
-/* 職缺分析：公司名稱輸入框＋下拉選單 */
-.company-picker {
-  position: relative;
+/* 職位標籤：用橘色和技能標籤區分 */
+.job-tags {
+  margin-top: 6px;
 }
 
-.suggest-list {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  max-height: 240px;
-  margin: 2px 0 0;
-  padding: 0;
-  overflow-y: auto;
-  list-style: none;
-  background: #fff;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.suggest-list li {
-  padding: 8px 12px;
-  cursor: pointer;
-}
-
-.suggest-list li:hover {
-  background: #f3f0ff;
+.tag.tag-role {
+  color: #b45309;
+  background: #fff7ed;
+  border-color: #fdba74;
 }

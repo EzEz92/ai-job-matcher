@@ -2,6 +2,7 @@ import { useState } from 'react'
 import COMPANIES from '../data/companies.json'
 import { useSessionState } from '../hooks/useSessionState'
 import JobActions from '../components/JobActions'
+import JobTags from '../components/JobTags'
 import { formatK } from '../data/jobLookup'
 
 const PAGE_SIZE = 20
@@ -10,7 +11,7 @@ const PAGE_SIZE = 20
 const INDUSTRIES = [...new Set(COMPANIES.map((c) => c.industry))]
 const LOCATIONS = [...new Set(COMPANIES.map((c) => c.location))]
 
-// 關鍵字比對：公司名稱、職稱、技能，不分大小寫
+// 關鍵字比對：公司名稱、職稱、職位標籤、技能，不分大小寫
 function matchKeyword(company, keyword) {
   if (!keyword) return true
   const k = keyword.toLowerCase()
@@ -19,6 +20,7 @@ function matchKeyword(company, keyword) {
     company.jobs.some(
       (job) =>
         job.title.toLowerCase().includes(k) ||
+        job.tags.some((t) => t.toLowerCase().includes(k)) ||
         job.skills.some((s) => s.toLowerCase().includes(k)),
     )
   )
@@ -104,6 +106,7 @@ function Recommended({
               符合 {job.matched.length} / {job.skills.length}
             </strong>
           </div>
+          <JobTags tags={job.tags} />
           <div className="hint">
             <button className="job-link" onClick={() => onOpenCompany(job.company.id)}>
               {job.company.name}
@@ -219,7 +222,7 @@ function AllCompanies({ findTrackerJob, onAddJob, onApply, onOpenJob, onOpenComp
     <div>
       <div className="inline-form search-bar">
         <input
-          placeholder="搜尋公司名稱、職稱或技能"
+          placeholder="搜尋公司名稱、職稱、職位標籤或技能"
           value={keyword}
           onChange={changeFilter(setKeyword)}
         />
@@ -276,6 +279,7 @@ function AllCompanies({ findTrackerJob, onAddJob, onApply, onOpenJob, onOpenComp
                       onAdd={() => onAddJob(c.name, job.title)}
                     />
                   </div>
+                  <JobTags tags={job.tags} />
                   {job.skills.map((s) => (
                     <span key={s} className="tag">
                       {s}

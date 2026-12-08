@@ -194,7 +194,7 @@ function App() {
           <JobAnalysis
             analysis={analysis}
             onAnalyze={setAnalysis}
-            onAddJob={addJob}
+            onOpenJob={(id) => setActive(`job/${id}`)}
           />
         )
       case 'match':

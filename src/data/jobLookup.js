@@ -27,3 +27,10 @@ export function findCompany(id) {
 export function findCompanyId(name) {
   return COMPANIES.find((c) => c.name === name)?.id ?? null
 }
+
+// 職位標籤 → 有這個標籤的職缺 [{ job, company }]
+export function findJobsByTag(tag) {
+  return COMPANIES.flatMap((company) =>
+    company.jobs.filter((job) => job.tags.includes(tag)).map((job) => ({ job, company })),
+  )
+}

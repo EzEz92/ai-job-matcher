@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { findJob, formatK } from '../data/jobLookup'
 import ConfirmDialog from '../components/ConfirmDialog'
+import JobTags from '../components/JobTags'
 
 const NOT_APPLIED = '尚未投遞' // 求職進度裡「只加入、還沒應徵」的狀態
 
@@ -51,6 +52,7 @@ function JobDetail({
 
       <div className="card">
         <h3 className="company-name">{job.title}</h3>
+        <JobTags tags={job.tags} />
         <div className="hint">
           <button className="job-link" onClick={() => onOpenCompany(company.id)}>
             {company.name}
@@ -77,8 +79,7 @@ function JobDetail({
             disabled={!detail}
             onClick={() =>
               onAnalyze({
-                title: job.title,
-                company: company.name,
+                title: job.tags[0], // 職位名稱＝第一個職位標籤（職務類別）
                 requiredSkills: job.skills,
                 bonusSkills: [],
                 duties: detail.duties,
