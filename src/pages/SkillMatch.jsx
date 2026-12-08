@@ -1,29 +1,71 @@
 import { useState } from 'react'
 import TagEditor from '../components/TagEditor'
 import { api } from '../api'
+import { findJob, findJobId } from '../data/jobLookup'
 
-// 技能媒合分析：從專長清單選自己的技能，和「AI 職缺分析」最後一次的結果比較
+// 可以比對的職缺：「AI 職缺分析」最後一次的結果＋求職進度裡找得到職缺資料的那些
+function buildTargets(analysis, jobs) {
+  const targets = []
+  if (analysis) {
+    const name = analysis.company ? `${analysis.company}－${analysis.title}` : analysis.title
+    targets.push({
+      key: 'analysis',
+      label: `AI 職缺分析的結果：${name}`,
+      title: name,
+      requiredSkills: analysis.requiredSkills,
+      bonusSkills: analysis.bonusSkills,
+    })
+  }
+  for (const t of jobs) {
+    const id = findJobId(t.company, t.title)
+    if (id === null) continue // 手動新增、假資料裡沒有的職缺沒有技能資料，不能比對
+    const { job } = findJob(id)
+    targets.push({
+      key: `job-${id}`,
+      label: `求職進度：${t.company}－${t.title}`,
+      title: `${t.company}－${t.title}`,
+      requiredSkills: job.skills,
+      bonusSkills: [],
+    })
+  }
+  return targets
+}
+
+// 技能媒合分析：選一個職缺，和自己的技能比較
 // 預先帶入個人資料的專長標籤；在這裡增減只影響這次比對，不會改到個人資料
-function SkillMatch({ analysis, skills }) {
+function SkillMatch({ analysis, jobs, skills }) {
   const [mySkills, setMySkills] = useState(skills)
+  const [selectedKey, setSelectedKey] = useState('')
   const [result, setResult] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  if (!analysis) {
-    return <p>請先到「AI 職缺分析」分析一個職缺，再回來做技能媒合。</p>
+  const targets = buildTargets(analysis, jobs)
+  if (targets.length === 0) {
+    return (
+      <p>
+        還沒有可以比對的職缺。請先到「AI 職缺分析」分析一個職缺，或在「尋找公司」把職缺加入求職進度。
+      </p>
+    )
+  }
+  // 沒選過（或選的那筆不見了）就用第一個
+  const target = targets.find((t) => t.key === selectedKey) ?? targets[0]
+
+  function changeTarget(e) {
+    setSelectedKey(e.target.value)
+    setResult(null) // 換職缺時清掉上一次的結果
   }
 
   // 比對在前端做，「建議加強的方向」交給後端（之後由 AI 產生）
   async function handleMatch() {
-    const jobSkills = [...analysis.requiredSkills, ...analysis.bonusSkills]
+    const jobSkills = [...target.requiredSkills, ...target.bonusSkills]
     const matched = jobSkills.filter((s) => mySkills.includes(s))
     const missing = jobSkills.filter((s) => !mySkills.includes(s))
     setLoading(true)
     setError('')
     try {
-      const data = await api.matchAdvice(missing, analysis.requiredSkills)
-      setResult({ matched, missing, advice: data.advice })
+      const data = await api.matchAdvice(missing, target.requiredSkills)
+      setResult({ title: target.title, matched, missing, advice: data.advice })
     } catch (err) {
       setError(err.message)
     } finally {
@@ -33,9 +75,17 @@ function SkillMatch({ analysis, skills }) {
 
   return (
     <div className="page">
-      <p>
-        比對的職缺：<strong>{analysis.title}</strong>
-      </p>
+      <div className="card">
+        <h3>比對的職缺</h3>
+        <select className="target-select" value={target.key} onChange={changeTarget}>
+          {targets.map((t) => (
+            <option key={t.key} value={t.key}>
+              {t.label}
+            </option>
+          ))}
+        </select>
+        <p className="hint">職缺需要的技能：{target.requiredSkills.join('、')}</p>
+      </div>
       <div className="card">
         <h3>我的技能</h3>
         <TagEditor tags={mySkills} onChange={setMySkills} />
@@ -51,7 +101,7 @@ function SkillMatch({ analysis, skills }) {
 
       {result && (
         <div className="card">
-          <h3>媒合結果</h3>
+          <h3>媒合結果：{result.title}</h3>
           <p>
             <strong>已符合的技能：</strong>
             {result.matched.join('、') || '無'}

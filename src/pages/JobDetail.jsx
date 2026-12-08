@@ -7,7 +7,16 @@ const NOT_APPLIED = '尚未投遞' // 求職進度裡「只加入、還沒應徵
 // 職缺詳情頁：顯示職缺描述，可以應徵或加入求職進度
 // findTrackerJob 用來找求職進度裡同公司同職稱的那一筆
 // 公司名稱可以點，進到公司介紹頁（onOpenCompany）
-function JobDetail({ jobId, findTrackerJob, onApply, onAddJob, onOpenCompany, onBack }) {
+// onAnalyze：用這個職缺的資料產生職缺分析結果，交給「AI 職缺分析」頁顯示
+function JobDetail({
+  jobId,
+  findTrackerJob,
+  onApply,
+  onAddJob,
+  onOpenCompany,
+  onAnalyze,
+  onBack,
+}) {
   const [details, setDetails] = useState(null)
   const [confirming, setConfirming] = useState(false)
   const found = findJob(jobId)
@@ -63,6 +72,21 @@ function JobDetail({ jobId, findTrackerJob, onApply, onAddJob, onOpenCompany, on
             </button>
           )}
           {trackerJob && !applied && <span className="hint">已加入求職進度</span>}
+          <button
+            className="text-btn"
+            disabled={!detail}
+            onClick={() =>
+              onAnalyze({
+                title: job.title,
+                company: company.name,
+                requiredSkills: job.skills,
+                bonusSkills: [],
+                duties: detail.duties,
+              })
+            }
+          >
+            分析這個職缺 →
+          </button>
         </div>
       </div>
 

@@ -167,6 +167,10 @@ function App() {
         onApply={applyJob}
         onAddJob={addJob}
         onOpenCompany={(id) => openDetail('company', id)}
+        onAnalyze={(result) => {
+          setAnalysis(result)
+          setActive('analysis')
+        }}
         onBack={goBack}
       />
     )
@@ -194,7 +198,7 @@ function App() {
           />
         )
       case 'match':
-        return <SkillMatch analysis={analysis} skills={profile.skills} />
+        return <SkillMatch analysis={analysis} jobs={jobs} skills={profile.skills} />
       case 'tracker':
         return (
           <JobTracker

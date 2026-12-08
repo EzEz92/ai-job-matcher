@@ -460,3 +460,60 @@
 .company-job-row .job-actions {
   margin-top: 0;
 }
+
+/* 面試題目：作答框和上一題／下一題 */
+.page .answer-box {
+  margin-top: 12px;
+}
+
+.interview-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+}
+
+.answer-text {
+  white-space: pre-wrap;
+}
+
+/* 技能媒合：選擇比對職缺的下拉選單 */
+.target-select {
+  width: 100%;
+  padding: 8px;
+  font: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+}
+
+/* 職缺分析：公司名稱輸入框＋下拉選單 */
+.company-picker {
+  position: relative;
+}
+
+.suggest-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  max-height: 240px;
+  margin: 2px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.suggest-list li {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.suggest-list li:hover {
+  background: #f3f0ff;
+}
